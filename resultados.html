@@ -52,12 +52,64 @@
         margin: 0;
       }
 
-      img {
+      .zoom-trigger {
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        cursor: zoom-in;
+      }
+
+      .zoom-trigger img {
         display: block;
         width: 100%;
         height: auto;
         border: 1px solid #e5e3dc;
         border-radius: 12px;
+      }
+
+      .zoom-trigger:focus-visible {
+        outline: 3px solid #188548;
+        outline-offset: 4px;
+      }
+
+      .image-viewer {
+        position: relative;
+        max-width: 96vw;
+        max-height: 96vh;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        background: transparent;
+      }
+
+      .image-viewer::backdrop {
+        background: rgb(16 20 17 / 86%);
+      }
+
+      .image-viewer img {
+        display: block;
+        max-width: 96vw;
+        max-height: 92vh;
+        width: auto;
+        height: auto;
+        border-radius: 8px;
+        object-fit: contain;
+      }
+
+      .close-viewer {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        padding: 8px 12px;
+        border: 1px solid rgb(255 255 255 / 70%);
+        border-radius: 6px;
+        background: #202522;
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
       }
 
       .back-link {
@@ -75,17 +127,48 @@
       <h1>Peticiones registradas en Postman</h1>
       <section class="gallery" aria-label="Capturas de las peticiones y sus respuestas">
         <figure>
-          <img src="./1.png" alt="Petición GET al endpoint de salud y su respuesta exitosa.">
+          <button class="zoom-trigger" type="button" aria-label="Ampliar captura de la petición GET">
+            <img src="./1.png" alt="Petición GET al endpoint de salud y su respuesta exitosa.">
+          </button>
         </figure>
         <figure>
-          <img src="./2.png" alt="Petición POST al endpoint de chat con su respuesta.">
+          <button class="zoom-trigger" type="button" aria-label="Ampliar captura de la petición POST">
+            <img src="./2.png" alt="Petición POST al endpoint de chat con su respuesta.">
+          </button>
         </figure>
         <figure>
-          <img src="./3.png" alt="Petición de consulta del estado de un vuelo y respuesta del servicio.">
+          <button class="zoom-trigger" type="button" aria-label="Ampliar captura de la consulta del estado del vuelo">
+            <img src="./3.png" alt="Petición de consulta del estado de un vuelo y respuesta del servicio.">
+          </button>
         </figure>
-       
       </section>
       <a class="back-link" href="./index.html">Volver a la página principal</a>
     </main>
+    <dialog class="image-viewer" id="image-viewer" aria-label="Imagen ampliada">
+      <button class="close-viewer" type="button">Cerrar</button>
+      <img alt="">
+    </dialog>
+    <script>
+      const viewer = document.querySelector("#image-viewer");
+      const viewerImage = viewer.querySelector("img");
+      const closeButton = viewer.querySelector(".close-viewer");
+
+      document.querySelectorAll(".zoom-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const image = trigger.querySelector("img");
+          viewerImage.src = image.src;
+          viewerImage.alt = image.alt;
+          viewer.showModal();
+          closeButton.focus();
+        });
+      });
+
+      closeButton.addEventListener("click", () => viewer.close());
+      viewer.addEventListener("click", (event) => {
+        if (event.target === viewer) {
+          viewer.close();
+        }
+      });
+    </script>
   </body>
 </html>
