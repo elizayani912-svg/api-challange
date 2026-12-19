@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <meta name="description" content="Peticiones registradas en Postman.">
+    <title>Peticiones registradas en Postman</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f5f4f0;
+        color: #202522;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      main {
+        width: min(100%, 1100px);
+        padding: clamp(24px, 5vw, 56px);
+        border: 1px solid #e5e3dc;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 24px 70px rgb(34 39 35 / 7%);
+      }
+
+      h1 {
+        margin: 0 0 28px;
+        font-size: clamp(1.7rem, 4vw, 2.5rem);
+        line-height: 1.2;
+        letter-spacing: -0.035em;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+        gap: 20px;
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid #e5e3dc;
+        border-radius: 12px;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 28px;
+        color: #126b39;
+        font-weight: 600;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Peticiones registradas en Postman</h1>
+      <section class="gallery" aria-label="Capturas de las peticiones y sus respuestas">
+        <figure>
+          <img src="./1.png" alt="Petición GET al endpoint de salud y su respuesta exitosa.">
+        </figure>
+        <figure>
+          <img src="./2.png" alt="Petición POST al endpoint de chat con su respuesta.">
+        </figure>
+        <figure>
+          <img src="./3.png" alt="Petición de consulta del estado de un vuelo y respuesta del servicio.">
+        </figure>
+        <figure>
+          <img src="./4-redacted.png" alt="Configuración de Google Cloud y error al intentar habilitar los servicios requeridos.">
+        </figure>
+      </section>
+      <a class="back-link" href="./index.html">Volver a la página principal</a>
+    </main>
+  </body>
+</html>

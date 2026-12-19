@@ -50,6 +50,33 @@
         letter-spacing: 0;
       }
 
+      .results-button {
+        margin-top: 28px;
+        text-align: center;
+      }
+
+      .results-button a {
+        display: inline-block;
+        padding: 13px 24px;
+        border-radius: 8px;
+        background: #188548;
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0;
+        text-decoration: none;
+        transition: background-color 160ms ease;
+      }
+
+      .results-button a:hover {
+        background: #126b39;
+      }
+
+      .results-button a:focus-visible {
+        outline: 3px solid #202522;
+        outline-offset: 3px;
+      }
+
       figure {
         margin: 32px 0 0;
       }
@@ -81,9 +108,13 @@
     <main>
       <p>No fue posible completar el despliegue en Google Cloud Platform (GCP), ya que el proceso requería habilitar la facturación. Actualmente, no dispongo de una cuenta ni de un medio de pago para continuar.</p>
       <p class="note"><strong>Nota:</strong> La dirección de correo utilizada para registrar las cuentas de GitHub y Google Cloud Platform (GCP) pertenece a un familiar y no coincide con la que utilizo habitualmente para este trabajo. Inicialmente intenté realizar el despliegue con mi cuenta personal, pero ya había superado el límite de horas gratuitas disponibles en GCP; por ese motivo, recurrí a dicha dirección para continuar.</p>
+      <p class="results-button"><a href="./resultados.html">Ver resultados</a></p>
       <figure>
         <figcaption>Se adjunta una captura del pipeline de despliegue.</figcaption>
         <img src="./image%20(2).png" alt="Captura del pipeline de GitHub Actions, donde el despliegue falla al configurar la autenticación con Google Cloud.">
+      </figure>
+      <figure>
+        <img src="./billing.png" alt="Captura de la solicitud para habilitar la facturación en Google Cloud Platform.">
       </figure>
       <p class="signature">Atte., Maximiliano Tejerina</p>
     </main>
